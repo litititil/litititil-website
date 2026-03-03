@@ -116,7 +116,7 @@ export default function VideoScrubber({ src, texts = [], poster }) {
         muted
         playsInline
         preload="auto"
-        className="absolute inset-0 w-full h-full object-contain md:object-cover"
+        className="absolute inset-0 w-full h-full object-contain scale-[2] md:scale-100 md:object-cover"
         aria-hidden="true"
       />
 
