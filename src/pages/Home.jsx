@@ -236,6 +236,7 @@ export default function Home() {
                 src={img.src}
                 alt={img.category}
                 loading={i < 3 ? 'eager' : 'lazy'}
+                decoding="async"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
               {/* Index */}

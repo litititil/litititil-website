@@ -189,7 +189,8 @@ export default function GalleryGrid() {
               <img
                 src={img.src}
                 alt={img.category}
-                loading="lazy"
+                loading={i < 6 ? 'eager' : 'lazy'}
+                decoding="async"
                 className="w-full block transition-transform duration-700 group-hover:scale-105"
               />
 
