@@ -5,30 +5,30 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import VideoScrubber from '../components/VideoScrubber'
 
 const GALLERY_POOL = [
-  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/photos/B25_2508.jpg',                 category: 'Landscape' },
-  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/photos/B25_2517.jpg',                 category: 'Flora'     },
-  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/photos/B25_2827.jpg',                 category: 'Landscape' },
-  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/photos/bark1.jpg',                    category: 'Abstract'  },
-  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/photos/blazingstar1.jpg',             category: 'Flora'     },
-  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/photos/blazingstart2.jpg',            category: 'Flora'     },
-  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/photos/candystripe1.jpg',             category: 'Flora'     },
-  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/photos/juniper1_1.jpg',               category: 'Flora'     },
-  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/photos/cellarmama.jpg',               category: 'Fauna'     },
-  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/photos/monarchcat2.jpg',              category: 'Fauna'     },
-  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/photos/mouse eye 1_1.jpg',            category: 'Fauna'     },
-  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/photos/robbersnack~2.jpg',            category: 'Fauna'     },
-  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/photos/B25_0722.jpg',                 category: 'Landscape' },
-  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/photos/B25_6913.jpg',                 category: 'Fauna'     },
-  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/photos/B25_7017.jpg',                 category: 'Flora'     },
-  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/photos/B25_7304.jpg',                 category: 'Landscape' },
-  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/photos/B25_7881 (1).jpg',             category: 'Landscape' },
-  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/photos/B25_7991 (1).jpg',             category: 'Abstract'  },
-  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/photos/B25_8090.jpg',                 category: 'Abstract'  },
-  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/photos/B25_8505.jpg',                 category: 'Landscape' },
-  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/photos/B25_8601.jpg',                 category: 'Landscape' },
-  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/photos/B25_8869.jpg',                 category: 'Landscape' },
-  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/photos/B25_9562.jpg',                 category: 'Fauna'     },
-  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/photos/B25_9726 (1).jpg',             category: 'Fauna'     },
+  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil-photos/B25_2508.jpg',                 category: 'Landscape' },
+  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil-photos/B25_2517.jpg',                 category: 'Flora'     },
+  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil-photos/B25_2827.jpg',                 category: 'Landscape' },
+  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil-photos/bark1.jpg',                    category: 'Abstract'  },
+  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil-photos/blazingstar1.jpg',             category: 'Flora'     },
+  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil-photos/blazingstart2.jpg',            category: 'Flora'     },
+  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil-photos/candystripe1.jpg',             category: 'Flora'     },
+  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil-photos/juniper1_1.jpg',               category: 'Flora'     },
+  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil-photos/cellarmama.jpg',               category: 'Fauna'     },
+  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil-photos/monarchcat2.jpg',              category: 'Fauna'     },
+  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil-photos/mouse eye 1_1.jpg',            category: 'Fauna'     },
+  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil-photos/robbersnack~2.jpg',            category: 'Fauna'     },
+  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil-photos/B25_0722.jpg',                 category: 'Landscape' },
+  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil-photos/B25_6913.jpg',                 category: 'Fauna'     },
+  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil-photos/B25_7017.jpg',                 category: 'Flora'     },
+  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil-photos/B25_7304.jpg',                 category: 'Landscape' },
+  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil-photos/B25_7881 (1).jpg',             category: 'Landscape' },
+  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil-photos/B25_7991 (1).jpg',             category: 'Abstract'  },
+  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil-photos/B25_8090.jpg',                 category: 'Abstract'  },
+  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil-photos/B25_8505.jpg',                 category: 'Landscape' },
+  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil-photos/B25_8601.jpg',                 category: 'Landscape' },
+  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil-photos/B25_8869.jpg',                 category: 'Landscape' },
+  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil-photos/B25_9562.jpg',                 category: 'Fauna'     },
+  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil-photos/B25_9726 (1).jpg',             category: 'Fauna'     },
 ]
 
 const TEASER_IMAGES = [...GALLERY_POOL].sort(() => Math.random() - 0.5).slice(0, 7)
@@ -108,11 +108,11 @@ export default function Home() {
           muted
           loop
           playsInline
-          poster="https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/photos/B25_2508.jpg"
+          poster="https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil-photos/B25_2508.jpg"
           className="absolute inset-0 w-full h-full object-cover"
           aria-hidden="true"
         >
-          <source src="https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/B25_2539.MP4" type="video/mp4" />
+          <source src="https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/B25_2539.mp4" type="video/mp4" />
         </video>
 
         <div

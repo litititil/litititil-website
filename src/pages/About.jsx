@@ -102,7 +102,7 @@ export default function About() {
         {/* Portrait */}
         <div className="relative overflow-hidden bg-[#111] min-h-[60vh] md:min-h-screen pt-20 md:pt-0">
           <img
-            src="https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/photos/B25_2827.jpg"
+            src="https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil-photos/B25_2827.jpg"
             alt="Benjamin Johnson — litititil"
             className="w-full h-full object-cover"
             style={{ minHeight: '100%' }}
