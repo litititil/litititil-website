@@ -77,14 +77,14 @@ export default function About() {
     return () => ctx.revert()
   }, [])
 
-  // Load LightWidget script after React mounts the iframe
+  // Load Behold widget script
   useEffect(() => {
-    const existing = document.querySelector('script[src="https://cdn.lightwidget.com/widgets/lightwidget.js"]')
+    const existing = document.querySelector('script[src="https://w.behold.so/widget.js"]')
     if (existing) existing.remove()
     const s = document.createElement('script')
-    s.src = 'https://cdn.lightwidget.com/widgets/lightwidget.js'
-    s.async = true
-    document.body.appendChild(s)
+    s.type = 'module'
+    s.src = 'https://w.behold.so/widget.js'
+    document.head.appendChild(s)
     return () => s.remove()
   }, [])
 
@@ -267,17 +267,10 @@ export default function About() {
           </h2>
         </div>
 
-        {/* LightWidget */}
+        {/* Behold Instagram widget */}
         <div className="px-6 md:px-12">
           <div style={{ maxWidth: '75%', margin: '0 auto' }}>
-            <iframe
-              src="//lightwidget.com/widgets/e69a20daf9ad51ac94e085dfa769a915.html"
-              scrolling="no"
-              allowTransparency="true"
-              className="lightwidget-widget"
-              style={{ width: '100%', border: 0, overflow: 'hidden' }}
-              title="Instagram feed"
-            />
+            <behold-widget feed-id="5cAkwfBrDVtdYZ0ZmZht"></behold-widget>
           </div>
         </div>
       </section>
