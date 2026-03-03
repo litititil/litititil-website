@@ -108,7 +108,7 @@ export default function Home() {
           muted
           loop
           playsInline
-          className="absolute inset-0 w-full h-full object-cover scale-[2] md:scale-100"
+          className="absolute inset-0 w-full h-full object-cover scale-[1.3] md:scale-100"
           aria-hidden="true"
         >
           <source src="https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/B25_2539.mp4" type="video/mp4" />
