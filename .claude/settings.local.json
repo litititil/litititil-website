@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:litititil.printful.me)",
+      "Bash(curl:*)",
+      "Bash(npm run:*)",
+      "Bash(npx netlify-cli:*)",
+      "Bash(git rm:*)",
+      "Bash(git:*)"
+    ]
+  }
+}

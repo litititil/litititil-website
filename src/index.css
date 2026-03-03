@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base Reset ─── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: #080808;
+  color: #ffffff;
+  font-family: 'IBM Plex Mono', monospace;
+  overflow-x: hidden;
+  /* Hide native cursor everywhere — CustomCursor takes over */
+  cursor: none;
+}
+
+/* Kill cursor on all elements */
+*, a, button, [role="button"], input, textarea, label {
+  cursor: none !important;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 3px;
+}
+::-webkit-scrollbar-track {
+  background: #080808;
+}
+::-webkit-scrollbar-thumb {
+  background: #5B8C5A;
+}
+
+/* ─── Selection ─── */
+::selection {
+  background: #5B8C5A;
+  color: #ffffff;
+}
+
+/* ─── Typography Utilities ─── */
+.font-display {
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 0.04em;
+}
+
+/* ─── Smooth image loading ─── */
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ─── Video fill ─── */
+video {
+  display: block;
+}
+
+/* ─── Prevent FOUC on color blocks ─── */
+[data-cursor-color] {
+  position: relative;
+}
+
+/* ─── Gallery masonry break ─── */
+.masonry-item {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* ─── Horizontal scroll snap ─── */
+.h-scroll-track {
+  will-change: transform;
+}
+
+/* ─── Page transition overlay ─── */
+.page-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+/* ─── Focus visible (accessibility) ─── */
+:focus-visible {
+  outline: 2px solid #5B8C5A;
+  outline-offset: 2px;
+}
