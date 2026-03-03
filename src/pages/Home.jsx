@@ -165,7 +165,7 @@ export default function Home() {
           SECTION 2 — Video Scrubber
       ══════════════════════════════════════════════════════════════ */}
       <VideoScrubber
-        src="https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/scrubber.mp4"
+        src="https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/scrubber-web.mp4"
         texts={[]}
       />
 
