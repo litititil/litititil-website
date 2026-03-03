@@ -108,8 +108,7 @@ export default function Home() {
           muted
           loop
           playsInline
-          poster="https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil-photos/B25_2508.jpg"
-          className="absolute inset-0 w-full h-full object-cover"
+          className="absolute inset-0 w-full h-full object-contain md:object-cover"
           aria-hidden="true"
         >
           <source src="https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/B25_2539.mp4" type="video/mp4" />
