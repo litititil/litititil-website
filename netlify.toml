@@ -2,3 +2,12 @@
   from = "/*"
   to = "/index.html"
   status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://w.behold.so; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://pub-289f980fa1124616af5271ba637f67e8.r2.dev https://www.behold.so; media-src 'self' https://pub-289f980fa1124616af5271ba637f67e8.r2.dev; connect-src 'self' https://formspree.io https://api.behold.so; frame-src 'none';"
