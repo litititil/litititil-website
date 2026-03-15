@@ -119,9 +119,16 @@ export default function About() {
             <p className="font-mono text-[10px] text-white/50 uppercase tracking-[0.3em] mb-5">
               Madison, WIS.
             </p>
-            <h1 className="font-display text-[14vw] md:text-[8vw] leading-none text-white uppercase mb-8">
-              Look<br />Small
-            </h1>
+            <div className="flex items-end justify-between mb-8">
+              <h1 className="font-display text-[14vw] md:text-[8vw] leading-none text-white uppercase">
+                Look<br />Small
+              </h1>
+              <img
+                src="https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/bio%20pic%201.png"
+                alt="Benjamin Johnson"
+                className="w-20 h-20 md:w-28 md:h-28 rounded-full object-cover flex-shrink-0"
+              />
+            </div>
             <div className="space-y-4 max-w-sm">
               <p className="font-mono text-xs text-white/80 leading-relaxed">
                 In an era defined by panoramic digital noise and the relentless
