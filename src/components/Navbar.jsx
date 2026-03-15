@@ -52,9 +52,15 @@ export default function Navbar() {
         {/* Logo */}
         <Link
           to="/"
-          className="font-display text-[1.75rem] tracking-[0.25em] text-white hover:text-[#5B8C5A] transition-colors duration-200"
+          className="flex items-center gap-2 font-display text-[1.75rem] tracking-[0.25em] text-white hover:text-[#5B8C5A] transition-colors duration-200"
           aria-label="LITITITIL — Home"
         >
+          <img
+            src="https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil%20logo%20black%20white.png"
+            alt=""
+            aria-hidden="true"
+            className="h-[1.75rem] w-auto"
+          />
           LITITITIL
         </Link>
 

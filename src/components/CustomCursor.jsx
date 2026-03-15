@@ -22,6 +22,8 @@ export default function CustomCursor() {
     // Dot follows tightly; ring lags behind
     let dotX = -200, dotY = -200
     let ringX = -200, ringY = -200
+    let dotScale = 1, ringScale = 1
+    let dotTargetScale = 1, ringTargetScale = 1
     let raf
     let isHovering = false
 
@@ -63,28 +65,29 @@ export default function CustomCursor() {
       ringX += (mouseX - ringX) * 0.1
       ringY += (mouseY - ringY) * 0.1
 
-      dot.style.left = dotX - 4 + 'px'
-      dot.style.top = dotY - 4 + 'px'
+      // Lerp scale so hover expansion is smooth without CSS transition conflicts
+      dotScale += (dotTargetScale - dotScale) * 0.15
+      ringScale += (ringTargetScale - ringScale) * 0.12
 
-      ring.style.left = ringX - 20 + 'px'
-      ring.style.top = ringY - 20 + 'px'
+      dot.style.transform = `translate(${dotX - 4}px, ${dotY - 4}px) scale(${dotScale})`
+      ring.style.transform = `translate(${ringX - 20}px, ${ringY - 20}px) scale(${ringScale})`
 
       raf = requestAnimationFrame(animate)
     }
 
     const onEnter = () => {
       isHovering = true
-      dot.style.transform = 'scale(0)'
+      dotTargetScale = 0
       dot.style.opacity = '0'
-      ring.style.transform = 'scale(1.7)'
+      ringTargetScale = 1.7
       ring.style.opacity = '0.5'
     }
 
     const onLeave = () => {
       isHovering = false
-      dot.style.transform = 'scale(1)'
+      dotTargetScale = 1
       dot.style.opacity = '1'
-      ring.style.transform = 'scale(1)'
+      ringTargetScale = 1
       ring.style.opacity = '1'
     }
 
@@ -132,8 +135,8 @@ export default function CustomCursor() {
           backgroundColor: '#ffffff',
           zIndex: 99999,
           pointerEvents: 'none',
-          transition: 'background-color 0.2s ease, transform 0.2s ease, opacity 0.2s ease',
-          willChange: 'left, top',
+          transition: 'background-color 0.2s ease, opacity 0.2s ease',
+          willChange: 'transform',
         }}
       />
 
@@ -152,8 +155,8 @@ export default function CustomCursor() {
           backgroundColor: 'transparent',
           zIndex: 99998,
           pointerEvents: 'none',
-          transition: 'border-color 0.2s ease, transform 0.35s ease, opacity 0.35s ease',
-          willChange: 'left, top',
+          transition: 'border-color 0.2s ease, opacity 0.35s ease',
+          willChange: 'transform',
         }}
       />
     </>

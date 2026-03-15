@@ -2,18 +2,6 @@ import { useEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
-/**
- * VideoScrubber
- *
- * Pins this section to the viewport and scrubs the provided <video>
- * frame-by-frame based on scroll position, using GSAP ScrollTrigger.
- * Text overlays fade in/out at keyframe moments during the scrub.
- *
- * Props:
- *   src    — path/URL to the video file (MP4 recommended, short keyframe interval)
- *   texts  — array of { heading, sub } objects, one per "chapter" of the scrub
- *   poster — optional poster image shown before video loads
- */
 export default function VideoScrubber({ src, texts = [], poster }) {
   const containerRef = useRef(null)
   const videoRef = useRef(null)
@@ -24,78 +12,87 @@ export default function VideoScrubber({ src, texts = [], poster }) {
     const container = containerRef.current
     if (!video || !container) return
 
+    const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0
     let ctx
+    let touchCleanup
 
     const initScrubber = () => {
       const duration = video.duration
       if (!duration) return
 
-      const scrollLength = window.innerHeight * 4.5
+      if (isTouchDevice) {
+        // ── Mobile: drag finger up/down on the section to scrub ──────────
+        // Finger at top of section = start of video
+        // Finger at bottom of section = end of video
+        const progressBar = document.getElementById('scrub-progress')
 
-      ctx = gsap.context(() => {
-        // Proxy object that GSAP scrubs; we then apply it to video.currentTime
-        const proxy = { time: 0 }
+        const onTouchMove = (e) => {
+          const rect = container.getBoundingClientRect()
+          const relativeY = e.touches[0].clientY - rect.top
+          const progress = Math.max(0, Math.min(1, relativeY / rect.height))
+          video.currentTime = progress * duration
+          if (progressBar) progressBar.style.width = `${progress * 100}%`
+        }
 
-        // Main timeline: maps scroll progress → video time + text fades
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: container,
-            start: 'top top',
-            end: `+=${scrollLength}`,
-            pin: true,
-            scrub: 0.8,
-            anticipatePin: 1,
-          },
-        })
+        container.addEventListener('touchmove', onTouchMove, { passive: true })
+        touchCleanup = () => container.removeEventListener('touchmove', onTouchMove)
 
-        // Video scrub across full timeline
-        tl.to(
-          proxy,
-          {
+      } else {
+        // ── Desktop: GSAP scroll scrub ────────────────────────────────────
+        const scrollLength = window.innerHeight * 4.5
+
+        ctx = gsap.context(() => {
+          const proxy = { time: 0 }
+
+          const tl = gsap.timeline({
+            scrollTrigger: {
+              trigger: container,
+              start: 'top top',
+              end: `+=${scrollLength}`,
+              pin: true,
+              scrub: 0.8,
+              anticipatePin: 1,
+            },
+          })
+
+          tl.to(proxy, {
             time: duration,
             ease: 'none',
             duration: 1,
             onUpdate() {
               video.currentTime = proxy.time
             },
-          },
-          0
-        )
+          }, 0)
 
-        // Text overlays: each text fades in then fades out within its slice
-        const sliceSize = 1 / Math.max(texts.length, 1)
-        texts.forEach((_, i) => {
-          const el = textRefs.current[i]
-          if (!el) return
-          const start = i * sliceSize
-          const fadeInEnd = start + sliceSize * 0.25
-          const fadeOutStart = start + sliceSize * 0.75
-          const end = (i + 1) * sliceSize
+          const sliceSize = 1 / Math.max(texts.length, 1)
+          texts.forEach((_, i) => {
+            const el = textRefs.current[i]
+            if (!el) return
+            const start = i * sliceSize
+            const fadeInEnd = start + sliceSize * 0.25
+            const fadeOutStart = start + sliceSize * 0.75
+            const end = (i + 1) * sliceSize
 
-          // Fade in
-          tl.fromTo(
-            el,
-            { opacity: 0, y: 50 },
-            { opacity: 1, y: 0, ease: 'power3.out', duration: fadeInEnd - start },
-            start
-          )
-          // Fade out
-          tl.to(
-            el,
-            { opacity: 0, y: -50, ease: 'power3.in', duration: end - fadeOutStart },
-            fadeOutStart
-          )
-        })
-      }, container)
+            tl.fromTo(el,
+              { opacity: 0, y: 50 },
+              { opacity: 1, y: 0, ease: 'power3.out', duration: fadeInEnd - start },
+              start
+            )
+            tl.to(el,
+              { opacity: 0, y: -50, ease: 'power3.in', duration: end - fadeOutStart },
+              fadeOutStart
+            )
+          })
+        }, container)
+      }
     }
 
     video.addEventListener('loadedmetadata', initScrubber)
-
-    // If metadata already loaded (e.g. cached video), fire immediately
     if (video.readyState >= 1) initScrubber()
 
     return () => {
       video.removeEventListener('loadedmetadata', initScrubber)
+      if (touchCleanup) touchCleanup()
       if (ctx) ctx.revert()
     }
   }, [texts, src])
@@ -108,7 +105,6 @@ export default function VideoScrubber({ src, texts = [], poster }) {
       aria-label="Cinematic scroll sequence"
       data-cursor-color="#080808"
     >
-      {/* Background video — controlled via currentTime, not play/pause */}
       <video
         ref={videoRef}
         src={src}
@@ -120,7 +116,6 @@ export default function VideoScrubber({ src, texts = [], poster }) {
         aria-hidden="true"
       />
 
-      {/* Dark vignette overlay */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
@@ -129,17 +124,18 @@ export default function VideoScrubber({ src, texts = [], poster }) {
       />
       <div className="absolute inset-0 bg-[#080808]/30 pointer-events-none" />
 
-      {/* Cobalt top border strip */}
       <div className="absolute top-0 left-0 right-0 h-[2px] bg-[#5B8C5A]" />
 
-      {/* Chapter label */}
+      {/* Hint — different text on mobile vs desktop */}
       <div className="absolute top-8 left-6 md:left-12 z-10">
-        <p className="font-mono text-xs text-white/40 uppercase tracking-widest">
+        <p className="font-mono text-xs text-white/40 uppercase tracking-widest md:hidden">
+          Drag to explore ↕
+        </p>
+        <p className="font-mono text-xs text-white/40 uppercase tracking-widest hidden md:block">
           Scroll to explore
         </p>
       </div>
 
-      {/* Progress bar */}
       <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-white/10">
         <div
           id="scrub-progress"
@@ -148,7 +144,6 @@ export default function VideoScrubber({ src, texts = [], poster }) {
         />
       </div>
 
-      {/* Overlay text layers — one per chapter */}
       {texts.map((text, i) => (
         <div
           key={i}
