@@ -56,7 +56,7 @@ export default function Navbar() {
           aria-label="LITITITIL — Home"
         >
           <img
-            src="https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil%20logo%20black%20white.png"
+            src="https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/smol%20bnw%20logo.png"
             alt=""
             aria-hidden="true"
             className="h-[1.75rem] w-auto"
