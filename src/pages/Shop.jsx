@@ -182,7 +182,7 @@ export default function Shop() {
             Shop
           </h1>
           <p className="font-mono text-xs text-white/70 mt-6 max-w-lg leading-relaxed">
-            Prints, canvas, and merch. Each piece produced on demand through our fulfillment partner, Printful.
+            Prints, canvas, and merch.
           </p>
         </div>
       </header>

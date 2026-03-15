@@ -123,26 +123,31 @@ export default function About() {
               <h1 className="font-display text-[14vw] md:text-[8vw] leading-none text-white uppercase">
                 Look<br />Small
               </h1>
-              <img
-                src="https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/bio%20pic%201.png"
-                alt="Benjamin Johnson"
-                className="w-20 h-20 md:w-28 md:h-28 rounded-full object-cover flex-shrink-0"
-              />
+              <div className="relative w-20 h-20 md:w-28 md:h-28 flex-shrink-0 group">
+                <img
+                  src="https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/bio%20pic%201.png"
+                  alt="Benjamin Johnson"
+                  className="absolute inset-0 w-full h-full rounded-full object-cover transition-opacity duration-300 group-hover:opacity-0"
+                />
+                <img
+                  src="https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/bio%20pic%202.png"
+                  alt="Benjamin Johnson"
+                  className="absolute inset-0 w-full h-full rounded-full object-cover transition-opacity duration-300 opacity-0 group-hover:opacity-100"
+                />
+              </div>
             </div>
             <div className="space-y-4 max-w-sm">
               <p className="font-mono text-xs text-white/80 leading-relaxed">
-                In an era defined by panoramic digital noise and the relentless
-                scale of the big picture, Benjamin Johnson is asking his audience
-                to do something radical.
+                Somewhere between "what even is that" and "oh god it has eyes,"
+                Benjamin Johnson found his thing.
               </p>
               <p className="font-mono text-xs text-white/80 leading-relaxed">
-                He wants them to squint.
+                He points a camera at stuff most people step over.
               </p>
               <p className="font-mono text-xs text-white/60 leading-relaxed">
-                Operating under the digital moniker litititil, the Madison-based
-                photographer has transformed his practice into a virtual gallery
-                dedicated to the flora and fauna that typically exist beneath the
-                threshold of human notice.
+                Operating as litititil out of Madison, WI, he has spent a genuinely
+                unreasonable amount of time lying face-down in the UW Lakeshore
+                Preserve. The bugs don't seem to mind.
               </p>
             </div>
           </div>
@@ -166,65 +171,50 @@ export default function About() {
               The Work
             </p>
             <p className="font-mono text-sm text-white/70 leading-relaxed">
-              His work is primarily rooted in the seasonal shifts of the University
-              of Wisconsin–Madison Arboretum and the crystalline geography of Lake
-              Mendota — a poignant reminder that the most dramatic narratives in
-              nature often unfold on a scale of millimetres.
+              Johnson shoots in the parks in Madison, along the shores of Lake Mendota,
+              and anywhere else in Wisconsin and beyond that gives him a reason to stop
+              and look closer. The subjects aren't exotic — but that's kind of the point.
             </p>
           </div>
 
           {/* Three editorial sections */}
           <div className="grid md:grid-cols-3 gap-12 md:gap-8">
 
-            {/* I — Architecture of the Small */}
+            {/* I — The Small Stuff */}
             <div className="bio-block">
               <h2 className="font-display text-3xl md:text-4xl text-[#5B8C5A] uppercase mb-6 leading-tight">
-                The Architecture<br />of the Small
+                The Small<br />Stuff
               </h2>
               <div className="space-y-4">
                 <p className="font-mono text-xs text-white/55 leading-relaxed">
-                  Johnson's portfolio is defined by a technical reverence for
-                  structural symmetry. Whether documenting the dormant buds of a
-                  Wisconsin winter or the specialised anatomy of local insects,
-                  he treats his subjects with the formal gravity of classical
-                  sculpture.
+                  A lot of his work is bugs, plants, frost, and the stuff most
+                  people don't notice until it's two inches from their face.
+                  There's a surprising amount going on in a single square foot
+                  of forest floor.
                 </p>
                 <p className="font-mono text-xs text-white/55 leading-relaxed">
-                  By stripping away the chaotic context of the forest floor and
-                  focusing on singular points of growth or anatomical detail,
-                  Johnson highlights the sophisticated engineering inherent in
-                  the natural world.
-                </p>
-                <p className="font-mono text-xs text-white/40 leading-relaxed">
-                  Organic matter is often rendered with such crispness that it
-                  begins to resemble the precision of digital design brought into
-                  the physical realm.
+                  Wing venation, seed structure, the way ice forms around a
+                  trapped air bubble — it rewards attention. He's been giving
+                  that attention for a while now.
                 </p>
               </div>
             </div>
 
-            {/* II — A Scientific Lens */}
+            {/* II — The Process */}
             <div className="bio-block">
               <h2 className="font-display text-3xl md:text-4xl text-[#52414C] uppercase mb-6 leading-tight">
-                A Scientific<br />Lens
+                The<br />Process
               </h2>
               <div className="space-y-4">
                 <p className="font-mono text-xs text-white/55 leading-relaxed">
-                  Johnson's entomological studies introduce a sense of alien drama.
-                  He frequently captures creatures that appear as evolutionary
-                  hybrids, bridging the gap between the familiar and the surreal —
-                  less traditional wildlife photography, more a deep and patient
-                  engagement with biology.
+                  None of this happens quickly. It involves a fair amount of
+                  time on his knees in wet grass, inching toward something that
+                  may or may not hold still. The bugs don't hold still.
+                  Leaves blow away.
                 </p>
                 <p className="font-mono text-xs text-white/55 leading-relaxed">
-                  The process is one of physical endurance and extreme proximity.
-                  He moves through dense thickets of aggressive mosquitoes and
-                  across the precarious, shifting surfaces of frozen lakes.
-                </p>
-                <p className="font-mono text-xs text-white/40 leading-relaxed">
-                  This commitment requires remaining still enough to witness
-                  minute behaviours — the complex mechanics of egg laying, the
-                  rare appearance of parasitic wasps.
+                  The lake ice is occasionally questionable. It's a slow kind
+                  of photography, but the results tend to justify the soggy pants.
                 </p>
               </div>
             </div>
