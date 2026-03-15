@@ -12,7 +12,6 @@ import Shop from './pages/Shop'
 import About from './pages/About'
 
 gsap.registerPlugin(ScrollTrigger)
-ScrollTrigger.normalizeScroll(true)
 
 // Rotate through block colors on each route change
 const WIPE_COLORS = ['#5B8C5A', '#CFD186', '#E75909', '#52414C']

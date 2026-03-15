@@ -1,7 +1,8 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import FsLightbox from 'fslightbox-react'
 import VideoScrubber from '../components/VideoScrubber'
 
 const GALLERY_POOL = [
@@ -15,20 +16,20 @@ const GALLERY_POOL = [
   { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil-photos/juniper1_1.jpg',               category: 'Flora'     },
   { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil-photos/cellarmama.jpg',               category: 'Fauna'     },
   { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil-photos/monarchcat2.jpg',              category: 'Fauna'     },
-  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil-photos/mouse eye 1_1.jpg',            category: 'Fauna'     },
+  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil-photos/mouse%20eye%201_1.jpg',            category: 'Fauna'     },
   { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil-photos/robbersnack~2.jpg',            category: 'Fauna'     },
   { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil-photos/B25_0722.jpg',                 category: 'Landscape' },
   { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil-photos/B25_6913.jpg',                 category: 'Fauna'     },
   { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil-photos/B25_7017.jpg',                 category: 'Flora'     },
   { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil-photos/B25_7304.jpg',                 category: 'Landscape' },
-  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil-photos/B25_7881 (1).jpg',             category: 'Landscape' },
-  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil-photos/B25_7991 (1).jpg',             category: 'Abstract'  },
+  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil-photos/B25_7881%20%281%29.jpg',             category: 'Landscape' },
+  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil-photos/B25_7991%20%281%29.jpg',             category: 'Abstract'  },
   { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil-photos/B25_8090.jpg',                 category: 'Abstract'  },
   { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil-photos/B25_8505.jpg',                 category: 'Landscape' },
   { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil-photos/B25_8601.jpg',                 category: 'Landscape' },
   { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil-photos/B25_8869.jpg',                 category: 'Landscape' },
   { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil-photos/B25_9562.jpg',                 category: 'Fauna'     },
-  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil-photos/B25_9726 (1).jpg',             category: 'Fauna'     },
+  { src: 'https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/litititil-photos/B25_9726%20%281%29.jpg',             category: 'Fauna'     },
 ]
 
 const TEASER_IMAGES = [...GALLERY_POOL].sort(() => Math.random() - 0.5).slice(0, 7)
@@ -39,6 +40,49 @@ export default function Home() {
   const gallerySectionRef = useRef(null)
   const scrollTrackRef = useRef(null)
   const aboutRef = useRef(null)
+  const mouseMoveTimer = useRef(null)
+
+  const [lightbox, setLightbox] = useState({ toggler: false, slide: 1 })
+  const [lightboxOpen, setLightboxOpen] = useState(false)
+  const [showGalleryBtn, setShowGalleryBtn] = useState(false)
+  const [scrubberProgress, setScrubberProgress] = useState(0)
+
+  // Dismiss the hard-coded loading screen once scrubber frames are ready
+  useEffect(() => {
+    if (scrubberProgress < 1) return
+    const el = document.getElementById('loading-screen')
+    if (!el) return
+    el.style.opacity = '0'
+    setTimeout(() => el.remove(), 600)
+  }, [scrubberProgress])
+
+  // Detect when FsLightbox mounts/unmounts from the DOM
+  useEffect(() => {
+    const observer = new MutationObserver(() => {
+      setLightboxOpen(!!document.querySelector('.fslightbox-container'))
+    })
+    observer.observe(document.body, { childList: true })
+    return () => observer.disconnect()
+  }, [])
+
+  // Show "Full Gallery" button on mouse move while lightbox is open
+  useEffect(() => {
+    if (!lightboxOpen) {
+      setShowGalleryBtn(false)
+      clearTimeout(mouseMoveTimer.current)
+      return
+    }
+    const handleMouseMove = () => {
+      setShowGalleryBtn(true)
+      clearTimeout(mouseMoveTimer.current)
+      mouseMoveTimer.current = setTimeout(() => setShowGalleryBtn(false), 2500)
+    }
+    window.addEventListener('mousemove', handleMouseMove)
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove)
+      clearTimeout(mouseMoveTimer.current)
+    }
+  }, [lightboxOpen])
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -108,6 +152,7 @@ export default function Home() {
           muted
           loop
           playsInline
+          preload="metadata"
           className="absolute inset-0 w-full h-full object-cover"
           aria-hidden="true"
         >
@@ -159,15 +204,24 @@ export default function Home() {
         >
           Scroll ↓
         </div>
+
+        {/* Scrubber preload progress bar */}
+        {scrubberProgress < 1 && (
+          <div className="absolute bottom-0 left-0 right-0 z-20">
+            <div className="h-[2px] bg-white/10">
+              <div
+                className="h-full bg-[#5B8C5A] transition-none"
+                style={{ width: `${Math.round(scrubberProgress * 100)}%` }}
+              />
+            </div>
+          </div>
+        )}
       </section>
 
       {/* ══════════════════════════════════════════════════════════════
           SECTION 2 — Video Scrubber
       ══════════════════════════════════════════════════════════════ */}
-      <VideoScrubber
-        src="https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/scrubber-web.mp4"
-        texts={[]}
-      />
+      <VideoScrubber texts={[]} onProgress={setScrubberProgress} />
 
       {/* ══════════════════════════════════════════════════════════════
           SECTION 3 — Horizontal Scroll Gallery Teaser
@@ -222,14 +276,16 @@ export default function Home() {
           <style>{`.teaser-track::-webkit-scrollbar { display: none; }`}</style>
 
           {TEASER_IMAGES.map((img, i) => (
-            <div
+            <button
               key={i}
-              className="teaser-card relative flex-shrink-0 overflow-hidden group"
+              onClick={() => setLightbox(prev => ({ toggler: !prev.toggler, slide: i + 1 }))}
+              className="teaser-card relative flex-shrink-0 overflow-hidden group text-left"
               style={{
                 width: 'clamp(260px, 30vw, 440px)',
                 height: 'clamp(320px, 50vh, 600px)',
                 scrollSnapAlign: 'start',
               }}
+              aria-label={`Open ${img.category} photo fullscreen`}
             >
               <img
                 src={img.src}
@@ -238,11 +294,10 @@ export default function Home() {
                 decoding="async"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              {/* Index */}
               <span className="absolute top-4 right-4 font-mono text-[10px] text-white/30">
                 {String(i + 1).padStart(2, '0')}
               </span>
-            </div>
+            </button>
           ))}
         </div>
 
@@ -269,28 +324,62 @@ export default function Home() {
           <p className="font-mono text-[10px] text-white/50 uppercase tracking-widest mb-6">
             About the Work
           </p>
-          <h2 className="font-display text-[14vw] md:text-[9vw] text-white uppercase leading-none mb-12">
-            Look<br />Small
-          </h2>
-          <p className="font-mono text-xs text-white/80 leading-relaxed max-w-xl">
-            In a world of panoramic digital noise, Madison photographer Benjamin
-            Johnson invites you to slow down and rediscover the beauty in the
-            minuscule. By documenting the intricate architecture of dormant buds
-            and the alien anatomy of insects, Johnson reveals the sophisticated
-            engineering of a natural world that exists just beneath the threshold
-            of human notice.
-          </p>
-          <Link
-            to="/about"
-            className="inline-block mt-10 font-mono text-xs uppercase tracking-widest border border-white text-white px-8 py-4 hover:bg-white hover:text-[#E75909] transition-colors duration-200"
-          >
-            Full Bio →
-          </Link>
+          <div className="flex flex-col md:flex-row md:items-end gap-12 md:gap-16">
+            <div className="flex-1">
+              <h2 className="font-display text-[14vw] md:text-[9vw] text-white uppercase leading-none mb-12">
+                Look<br />Small
+              </h2>
+              <p className="font-mono text-xs text-white/80 leading-relaxed max-w-xl">
+                In a world of digital noise, Madison photographer Benjamin
+                Johnson invites you to slow down and rediscover the beauty in the
+                minuscule. By documenting the intricate architecture of emerging leaf
+                buds and the alien anatomy of insects, Johnson reveals the natural
+                world that exists just beneath the threshold of everyday notice.
+              </p>
+              <Link
+                to="/about"
+                className="inline-block mt-10 font-mono text-xs uppercase tracking-widest border border-white text-white px-8 py-4 hover:bg-white hover:text-[#E75909] transition-colors duration-200"
+              >
+                Full Bio →
+              </Link>
+            </div>
+            <div className="flex-shrink-0 w-48 md:w-64">
+              <img
+                src="https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/bio%20pic%20bw.png"
+                alt="Benjamin Johnson"
+                className="w-full"
+              />
+            </div>
+          </div>
         </div>
       </section>
 
       {/* ══════════════════════════════════════════════════════════════
-          SECTION 5 — Shop CTA (Magenta block)
+          SECTION 5 — Cobalt Marquee Strip
+      ══════════════════════════════════════════════════════════════ */}
+      <section
+        className="bg-[#5B8C5A] py-5 overflow-hidden"
+        aria-hidden="true"
+        data-cursor-color="#5B8C5A"
+      >
+        <div
+          className="flex whitespace-nowrap font-display text-4xl text-white uppercase tracking-[0.1em]"
+          style={{ animation: 'marquee 18s linear infinite' }}
+        >
+          {Array.from({ length: 20 }).map((_, i) => (
+            <span key={i} className="flex-shrink-0">{'L I T I T I T I\u00A0'}</span>
+          ))}
+        </div>
+        <style>{`
+          @keyframes marquee {
+            from { transform: translateX(0); }
+            to   { transform: translateX(-50%); }
+          }
+        `}</style>
+      </section>
+
+      {/* ══════════════════════════════════════════════════════════════
+          SECTION 6 — Shop CTA
       ══════════════════════════════════════════════════════════════ */}
       <section
         className="bg-[#52414C] px-6 md:px-12 py-24 flex flex-col md:flex-row items-start md:items-center justify-between gap-10"
@@ -313,29 +402,28 @@ export default function Home() {
         </Link>
       </section>
 
-      {/* ══════════════════════════════════════════════════════════════
-          SECTION 6 — Cobalt Marquee Strip
-      ══════════════════════════════════════════════════════════════ */}
-      <section
-        className="bg-[#5B8C5A] py-5 overflow-hidden"
-        aria-hidden="true"
-        data-cursor-color="#5B8C5A"
-      >
-        <div
-          className="flex whitespace-nowrap font-display text-4xl text-white uppercase tracking-[0.1em]"
-          style={{ animation: 'marquee 18s linear infinite' }}
+      {/* Lightbox */}
+      <FsLightbox
+        toggler={lightbox.toggler}
+        sources={TEASER_IMAGES.map(img => img.src)}
+        slide={lightbox.slide}
+        type="image"
+      />
+
+      {/* Full Gallery button — fades in on mouse move while lightbox is open */}
+      {lightboxOpen && (
+        <Link
+          to="/gallery"
+          className="fixed bottom-8 left-1/2 -translate-x-1/2 font-mono text-xs uppercase tracking-widest bg-white text-[#080808] px-8 py-4 hover:bg-[#CFD186] transition-all duration-300"
+          style={{
+            zIndex: 999999,
+            opacity: showGalleryBtn ? 1 : 0,
+            pointerEvents: showGalleryBtn ? 'auto' : 'none',
+          }}
         >
-          {Array.from({ length: 20 }).map((_, i) => (
-            <span key={i} className="flex-shrink-0">{'L I T I T I T I\u00A0'}</span>
-          ))}
-        </div>
-        <style>{`
-          @keyframes marquee {
-            from { transform: translateX(0); }
-            to   { transform: translateX(-50%); }
-          }
-        `}</style>
-      </section>
+          Full Gallery →
+        </Link>
+      )}
     </main>
   )
 }

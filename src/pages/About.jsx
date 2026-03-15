@@ -9,14 +9,25 @@ const FORMSPREE_ID = import.meta.env.VITE_FORMSPREE_ID
 export default function About() {
   const heroTextRef = useRef(null)
   const bioRef = useRef(null)
+  const audioRef = useRef(null)
 
   const contactRef = useRef(null)
   const [formStatus, setFormStatus] = useState('idle') // 'idle' | 'loading' | 'success' | 'error'
 
   async function handleSubmit(e) {
     e.preventDefault()
-    setFormStatus('loading')
     const data = Object.fromEntries(new FormData(e.target))
+
+    // Honeypot — bots fill this hidden field, humans don't
+    if (data._honey) return
+
+    // Basic validation
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    if (!data.name?.trim() || data.name.trim().length > 100) return
+    if (!emailRe.test(data.email)) return
+    if (!data.message?.trim() || data.message.trim().length > 5000) return
+
+    setFormStatus('loading')
     try {
       const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
         method: 'POST',
@@ -121,9 +132,17 @@ export default function About() {
             </p>
             <div className="flex items-end justify-between mb-8">
               <h1 className="font-display text-[14vw] md:text-[8vw] leading-none text-white uppercase">
-                Look<br />Small
+                About<br />Me
               </h1>
-              <div className="relative w-20 h-20 md:w-28 md:h-28 flex-shrink-0 group">
+              <div
+                className="relative w-20 h-20 md:w-28 md:h-28 flex-shrink-0 group cursor-pointer"
+                onClick={() => {
+                  if (audioRef.current) {
+                    audioRef.current.currentTime = 0
+                    audioRef.current.play().catch(e => console.error('play failed:', e))
+                  }
+                }}
+              >
                 <img
                   src="https://pub-289f980fa1124616af5271ba637f67e8.r2.dev/bio%20pic%201.png"
                   alt="Benjamin Johnson"
@@ -138,16 +157,10 @@ export default function About() {
             </div>
             <div className="space-y-4 max-w-sm">
               <p className="font-mono text-xs text-white/80 leading-relaxed">
-                Somewhere between "what even is that" and "oh god it has eyes,"
-                Benjamin Johnson found his thing.
-              </p>
-              <p className="font-mono text-xs text-white/80 leading-relaxed">
-                He points a camera at stuff most people step over.
-              </p>
-              <p className="font-mono text-xs text-white/60 leading-relaxed">
-                Operating as litititil out of Madison, WI, he has spent a genuinely
-                unreasonable amount of time lying face-down in the UW Lakeshore
-                Preserve. The bugs don't seem to mind.
+                Operating as LITITITIL out of Madison, WI, Benjamin Johnson has spent
+                an unreasonable amount of time lying face-down in the woods. He points
+                a camera at stuff most people step over. The bugs don't seem to mind,
+                most of the time.
               </p>
             </div>
           </div>
@@ -172,7 +185,7 @@ export default function About() {
             </p>
             <p className="font-mono text-sm text-white/70 leading-relaxed">
               Johnson shoots in the parks in Madison, along the shores of Lake Mendota,
-              and anywhere else in Wisconsin and beyond that gives him a reason to stop
+              and anywhere else that gives him a reason to stop
               and look closer. The subjects aren't exotic — but that's kind of the point.
             </p>
           </div>
@@ -235,11 +248,6 @@ export default function About() {
                   These studies in frozen gas and splintered light offer a stark
                   contrast to his biological portraits.
                 </p>
-                <p className="font-mono text-xs text-white/40 leading-relaxed">
-                  They reveal an artist equally comfortable with the fleeting
-                  life of a dragonfly and the static, temporary art of a
-                  deep freeze.
-                </p>
               </div>
             </div>
 
@@ -257,10 +265,10 @@ export default function About() {
       >
         <div className="px-6 md:px-12 max-w-7xl mx-auto mb-12">
           <p className="font-mono text-[10px] text-[#5B8C5A] uppercase tracking-widest mb-3">
-            On Instagram
+            Latest Shots
           </p>
           <h2 className="font-display text-5xl md:text-7xl text-white uppercase">
-            Latest Shots
+            On Instagram
           </h2>
         </div>
 
@@ -310,6 +318,9 @@ export default function About() {
                 className="space-y-8"
                 aria-label="Contact form"
               >
+                {/* Honeypot — hidden from humans, traps bots */}
+                <input type="text" name="_honey" style={{ display: 'none' }} tabIndex={-1} autoComplete="off" />
+
                 <div>
                   <label
                     htmlFor="name"
@@ -397,6 +408,7 @@ export default function About() {
           </div>
         </div>
       </section>
+      <audio ref={audioRef} src="/about-sound.mp3" preload="auto" />
     </main>
   )
 }

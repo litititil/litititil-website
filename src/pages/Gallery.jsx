@@ -1,23 +1,19 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import GalleryGrid from '../components/GalleryGrid'
 
-// ─── Add new YouTube video IDs here ───────────────────────────────────────────
-// Copy the ID from the end of any YouTube URL:
-//   youtube.com/watch?v=XXXXX  →  XXXXX
-//   youtube.com/shorts/XXXXX   →  XXXXX
-const YOUTUBE_IDS = [
-  'RrJF_mcO5Ho',
-]
-// ──────────────────────────────────────────────────────────────────────────────
-
-function randomId() {
-  return YOUTUBE_IDS[Math.floor(Math.random() * YOUTUBE_IDS.length)]
-}
-
 export default function Gallery() {
   const headerRef = useRef(null)
-  const [videoId] = useState(randomId)
+
+  useEffect(() => {
+    const existing = document.querySelector('script[src="https://w.behold.so/widget.js"]')
+    if (existing) existing.remove()
+    const s = document.createElement('script')
+    s.type = 'module'
+    s.src = 'https://w.behold.so/widget.js'
+    document.head.appendChild(s)
+    return () => s.remove()
+  }, [])
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -89,16 +85,33 @@ export default function Gallery() {
           <h2 className="font-display text-[12vw] md:text-[8vw] leading-none text-white uppercase mb-12">
             Video
           </h2>
-          <div className="max-w-3xl">
-            <div className="relative w-full" style={{ paddingBottom: '56.25%' }}>
-              <iframe
-                className="absolute inset-0 w-full h-full"
-                src={`https://www.youtube.com/embed/${videoId}`}
-                title="LITITITIL video"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
-            </div>
+          <a
+            href="https://www.youtube.com/@LITITITIL"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-4 font-mono text-xs uppercase tracking-widest bg-white text-[#080808] px-10 py-5 hover:bg-[#5B8C5A] hover:text-white transition-colors duration-200"
+          >
+            Watch on YouTube →
+          </a>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════════════════════
+          INSTAGRAM FEED
+      ══════════════════════════════════════════════════════════════ */}
+      <section
+        className="bg-[#080808] py-24"
+        aria-label="Instagram feed"
+        data-cursor-color="#ffffff"
+      >
+        <div className="px-6 md:px-12 max-w-7xl mx-auto mb-12">
+          <h2 className="font-display text-[12vw] md:text-[8vw] leading-none text-white uppercase">
+            Instagram
+          </h2>
+        </div>
+        <div className="px-6 md:px-12">
+          <div style={{ maxWidth: '75%', margin: '0 auto' }}>
+            <behold-widget feed-id="5cAkwfBrDVtdYZ0ZmZht"></behold-widget>
           </div>
         </div>
       </section>

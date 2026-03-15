@@ -14,4 +14,15 @@ export default defineConfig({
       allow: ['..'],
     },
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          gsap: ['gsap'],
+          fslightbox: ['fslightbox-react'],
+        },
+      },
+    },
+    chunkSizeWarningLimit: 600,
+  },
 })

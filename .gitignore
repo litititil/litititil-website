@@ -4,6 +4,7 @@ node_modules/
 # Media files — hosted on Cloudflare R2
 Videos/
 Images/
+public/Frames/
 
 # Build output
 dist/
