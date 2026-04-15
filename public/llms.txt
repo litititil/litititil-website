@@ -1,0 +1,30 @@
+# LITITITIL — Fine Art Macro Photography by Benjamin Johnson
+
+> LITITITIL is the photography portfolio of Benjamin Johnson, a fine art macro and nature photographer based in Madison, Wisconsin. His work focuses on the overlooked — insects, flora, lake ice, bark, and other small-scale subjects photographed at extreme close range.
+
+## About
+
+Benjamin Johnson has spent an unreasonable amount of time lying face-down in the woods. He points a camera at things most people step over. Operating as LITITITIL since 2023, he shoots in the parks and natural areas of Madison, along the shores of Lake Mendota, and anywhere else that rewards slowing down and looking closer.
+
+The subjects are not exotic — bugs, plants, frost, fungi, seed structures, wing venation, ice crystals. That's the point. There is a surprising amount going on in a single square foot of forest floor.
+
+## Work Categories
+
+- **Flora** — wildflowers, leaf buds, seed heads, plant structures (blazing star, candystripe, juniper)
+- **Fauna** — insects, spiders, caterpillars, small mammals photographed at macro range
+- **Abstract** — lake ice textures, air bubbles, splintered light through frozen water
+- **Landscape** — Madison parks, Lake Mendota shoreline, Wisconsin seasons
+
+## Key Pages
+
+- [Full content](https://litititil.vercel.app/llms-full.txt): Complete site content in plain text
+- [Gallery](https://litititil.vercel.app/gallery): Full photo gallery (Flora, Fauna, Landscape, Abstract)
+- [Shop](https://litititil.vercel.app/shop): Fine art prints and originals available to purchase
+- [About](https://litititil.vercel.app/about): Artist biography and contact
+
+## Contact
+
+For commissions, print enquiries, and collaborations: use the contact form at https://litititil.vercel.app/about#contact
+
+Instagram: @litititil
+Location: Madison, Wisconsin, USA

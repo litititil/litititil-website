@@ -6,7 +6,13 @@
       "Bash(npm run:*)",
       "Bash(npx netlify-cli:*)",
       "Bash(git rm:*)",
-      "Bash(git:*)"
+      "Bash(git:*)",
+      "WebFetch(domain:youtube.com)",
+      "Bash(ffmpeg:*)",
+      "Bash(/opt/homebrew/bin/ffmpeg:*)",
+      "Bash(/opt/homebrew/bin/ffprobe:*)",
+      "WebFetch(domain:www.osmo.supply)",
+      "Bash(npm install:*)"
     ]
   }
 }
