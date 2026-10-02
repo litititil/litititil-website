@@ -157,7 +157,7 @@ export default function About() {
             </div>
             <div className="space-y-4 max-w-sm">
               <p className="font-mono text-xs text-white/80 leading-relaxed">
-                Operating as LITITITIL out of Madison, WI, Benjamin Johnson has spent
+                Operating as LITITITIL out of Eau Claire, WI, Benjamin Johnson has spent
                 an unreasonable amount of time lying face-down in the woods. He points
                 a camera at stuff most people step over. The bugs don't seem to mind,
                 most of the time.
@@ -184,9 +184,7 @@ export default function About() {
               The Work
             </p>
             <p className="font-mono text-sm text-white/70 leading-relaxed">
-              Johnson shoots in the parks in Madison, along the shores of Lake Mendota,
-              and anywhere else that gives him a reason to stop
-              and look closer. The subjects aren't exotic — but that's kind of the point.
+               The subjects aren't exotic — but that's kind of the point.
             </p>
           </div>
 
