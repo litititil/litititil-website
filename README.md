@@ -1,4 +1,4 @@
-# LITITITIL — Photography & Video Portfolio
+# INSECTRAL — Photography & Video Portfolio
 
 A cinematic, editorial-style portfolio site built with **React + Vite**, **Tailwind CSS**, and **GSAP + ScrollTrigger**.
 
@@ -18,7 +18,7 @@ npm run preview    # preview the production build
 ## Project Structure
 
 ```
-LITITITIL-website/
+INSECTRAL-website/
 ├── public/
 │   ├── Images/   → symlink to ../Images  (your photos)
 │   └── Videos/   → symlink to ../Videos  (your footage)
